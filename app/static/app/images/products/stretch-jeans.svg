@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="260" rx="18" fill="url(#bg)"/>
+  <circle cx="305" cy="48" r="56" fill="#1e40af" opacity="0.12"/>
+  <circle cx="52" cy="220" r="44" fill="#1e40af" opacity="0.10"/>
+  
+  <path d="M130 56 L230 56 L242 192 L196 192 L180 112 L164 192 L118 192 Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="130" y1="74" x2="230" y2="74" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3"/>
+  <line x1="180" y1="56" x2="180" y2="112" stroke="#0f172a" stroke-width="2.5"/>
+
+  <rect x="20" y="18" rx="10" ry="10" width="96" height="24" fill="#1e40af" opacity="0.16"/>
+  <text x="68" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">PEPE JEANS</text>
+  <text x="180" y="232" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e293b" text-anchor="middle">Slim Fit Stretch Jeans</text>
+</svg>
