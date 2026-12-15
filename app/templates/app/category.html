@@ -1,0 +1,14 @@
+{% extends 'app/base.html' %}
+{% block title %}{{ category_title }}{% endblock title %}
+{% block main-content %}
+<div class="container my-5">
+  <h2 class="mb-4">{{ category_title }}</h2>
+  <div class="row g-4">
+    {% for prod in products %}
+      {% include 'app/_product_card.html' with product=prod %}
+    {% empty %}
+      <p class="text-muted">No products found in this category.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock main-content %}

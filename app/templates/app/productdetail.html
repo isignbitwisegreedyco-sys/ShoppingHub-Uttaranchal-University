@@ -1,0 +1,29 @@
+{% extends 'app/base.html' %}
+{% block title %}{{ product.title }}{% endblock title %}
+{% block main-content %}
+<div class="container my-5">
+  <div class="row">
+    <div class="col-sm-6 text-center align-self-center">
+      <img src="{{ product.image_url }}" alt="{{ product.title }}" class="img-fluid img-thumbnail" style="max-height: 360px;">
+    </div>
+    <div class="col-sm-5 offset-sm-1">
+      <h2>{{ product.title }}</h2>
+      <p class="text-muted">Brand: {{ product.brand }}</p>
+      <hr>
+      <p>{{ product.description }}</p>
+      <h4>Rs. {{ product.discounted_price }} <small class="fw-light text-decoration-line-through text-muted">Rs. {{ product.selling_price }}</small></h4>
+      <div class="mt-4 d-flex gap-2">
+        {% if item_already_in_cart %}
+          <a href="{% url 'showcart' %}" class="btn btn-warning shadow px-4 py-2">Go to Cart</a>
+        {% else %}
+          <form action="{% url 'add-to-cart' %}" class="d-inline">
+            <input type="hidden" name="prod_id" value="{{ product.id }}">
+            <button type="submit" class="btn btn-primary shadow px-4 py-2">Add to Cart</button>
+          </form>
+        {% endif %}
+        <a href="{% url 'buy-now' product.id %}" class="btn btn-danger shadow px-4 py-2">Buy Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock main-content %}

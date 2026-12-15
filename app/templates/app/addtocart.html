@@ -1,0 +1,56 @@
+{% extends 'app/base.html' %}
+{% block title %}Cart{% endblock title %}
+{% block main-content %}
+<div class="container my-5">
+  <h2 class="text-center mb-4">Shopping Cart</h2>
+  {% if carts %}
+  <div class="row">
+    <div class="col-sm-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          {% for item in carts %}
+          <div class="row align-items-center mb-3 pb-3 border-bottom">
+            <div class="col-sm-3 text-center">
+              <img src="{{ item.product.image_url }}" alt="{{ item.product.title }}" class="img-fluid" style="max-height: 110px;">
+            </div>
+            <div class="col-sm-9">
+              <h5>{{ item.product.title }}</h5>
+              <p class="text-muted small">{{ item.product.description }}</p>
+              <div class="my-2">
+                <span class="me-2">Quantity:</span>
+                <a href="{% url 'minuscart' item.id %}" class="btn btn-sm btn-outline-secondary">-</a>
+                <span class="mx-2 fw-bold">{{ item.quantity }}</span>
+                <a href="{% url 'pluscart' item.id %}" class="btn btn-sm btn-outline-secondary">+</a>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-2">
+                <a href="{% url 'removecart' item.id %}" class="btn btn-sm btn-danger">Remove Item</a>
+                <strong>Rs. {{ item.total_cost }}</strong>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h4>Price Details</h4>
+          <ul class="list-group list-group-flush my-3">
+            <li class="list-group-item d-flex justify-content-between"><span>Amount</span><span>Rs. {{ amount }}</span></li>
+            <li class="list-group-item d-flex justify-content-between"><span>Shipping</span><span>Rs. {{ shipping }}</span></li>
+            <li class="list-group-item d-flex justify-content-between fw-bold"><span>Total</span><span>Rs. {{ totalamount }}</span></li>
+          </ul>
+          <div class="d-grid"><a href="{% url 'checkout' %}" class="btn btn-primary">Place Order</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <h4>Your Cart is Empty</h4>
+    <a href="{% url 'home' %}" class="btn btn-primary mt-3">Continue Shopping</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock main-content %}

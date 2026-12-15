@@ -1,0 +1,27 @@
+{% extends 'app/base.html' %}
+{% block title %}Orders{% endblock title %}
+{% block main-content %}
+<div class="container my-5">
+  <h3 class="mb-4">Your Orders</h3>
+  {% for op in order_placed %}
+  <div class="card mb-3 shadow-sm">
+    <div class="card-body row align-items-center">
+      <div class="col-sm-2 text-center">
+        <img src="{{ op.product.image_url }}" alt="{{ op.product.title }}" class="img-fluid" style="max-height: 100px;">
+      </div>
+      <div class="col-sm-7">
+        <h5>Product: {{ op.product.title }}</h5>
+        <p class="mb-1">Quantity: {{ op.quantity }}</p>
+        <p class="mb-1">Total Price: Rs. {{ op.total_cost }}</p>
+        <small class="text-muted">Deliver to: {{ op.customer.name }}, {{ op.customer.city }}</small>
+      </div>
+      <div class="col-sm-3 text-end">
+        <span class="badge bg-info text-dark fs-6">{{ op.status }}</span>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted">You have not placed any orders yet.</p>
+  {% endfor %}
+</div>
+{% endblock main-content %}

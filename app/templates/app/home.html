@@ -1,0 +1,61 @@
+{% extends 'app/base.html' %}
+{% block title %}Home{% endblock title %}
+
+{% block banner_slider %}
+<div class="bg-dark text-white py-5 mb-4">
+  <div class="container text-center">
+    <h1 class="display-5 fw-bold">Welcome to ShoppingHub</h1>
+    <p class="lead">Your one-stop online store for Mobiles, Laptops, Footwear & Apparel.</p>
+  </div>
+</div>
+{% endblock banner_slider %}
+
+{% block main-content %}
+<div class="container my-4">
+  {% if search_results is not None %}
+    <h3 class="mb-3">Search Results for "{{ query }}"</h3>
+    <div class="row g-4">
+      {% for prod in search_results %}
+        {% include 'app/_product_card.html' with product=prod %}
+      {% empty %}
+        <p class="text-muted">No products matched your query.</p>
+      {% endfor %}
+    </div>
+  {% else %}
+    {% if mobiles %}
+    <h3 class="mt-4 mb-3">Trending Mobiles</h3>
+    <div class="row g-4">
+      {% for prod in mobiles %}{% include 'app/_product_card.html' with product=prod %}{% endfor %}
+    </div>
+    {% endif %}
+
+    {% if laptops %}
+    <h3 class="mt-5 mb-3">Top Laptops</h3>
+    <div class="row g-4">
+      {% for prod in laptops %}{% include 'app/_product_card.html' with product=prod %}{% endfor %}
+    </div>
+    {% endif %}
+
+    {% if shoes %}
+    <h3 class="mt-5 mb-3">Footwear & Shoes</h3>
+    <div class="row g-4">
+      {% for prod in shoes %}{% include 'app/_product_card.html' with product=prod %}{% endfor %}
+    </div>
+    {% endif %}
+
+    {% if topwears %}
+    <h3 class="mt-5 mb-3">T-Shirts & Top Wear</h3>
+    <div class="row g-4">
+      {% for prod in topwears %}{% include 'app/_product_card.html' with product=prod %}{% endfor %}
+    </div>
+    {% endif %}
+
+    {% if bottomwears %}
+    <h3 class="mt-5 mb-3">Jeans & Bottom Wear</h3>
+    <div class="row g-4">
+      {% for prod in bottomwears %}{% include 'app/_product_card.html' with product=prod %}{% endfor %}
+    </div>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock main-content %}
