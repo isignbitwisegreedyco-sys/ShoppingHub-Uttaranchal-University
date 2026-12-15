@@ -1,6 +1,6 @@
 # ShoppingHub — Django E-Commerce Web Application
 
-**Uttaranchal University (CDOE) — MCA 4th Semester Project**
+**Uttaranchal University, Dehradun (CDOE) — MCA 4th Semester Project**
 
 - **Student:** Ankush Kushwaha
 - **Learner ID:** 2416010302
@@ -10,29 +10,36 @@
 
 ---
 
+## Live Links & Public Access
+
+- **GitHub Repository (`master`):** `isignbitwisegreedyco-sys/ShoppingHub-Uttaranchal-University`
+- **Public Cloud Deployment (Render Blueprint):** `shoppinghub-uttaranchal` *(configured via `render.yaml` & `build.sh` — connect the GitHub repo in Render **New + → Blueprint** to go live publicly)*
+- **Local Development Server:** Port `8001` (`python manage.py runserver 8001`)
+
+---
+
 ## Overview
 
-**ShoppingHub** is a full-stack e-commerce web application built with **Django (Python)**, **Bootstrap 5**, and **SQLite**. It provides an end-to-end online shopping workflow including product browsing by category, keyword search, user registration and authentication, profile and shipping address management, shopping cart quantity controls, direct "Buy Now" and multi-item checkout, and order tracking.
+**ShoppingHub** is a full-stack e-commerce web application built with **Django (Python)**, **Bootstrap 5**, and **SQLite**. It delivers an end-to-end online shopping workflow including categorized product browsing, keyword search, user registration and authentication, shipping address management, shopping cart quantity controls, direct **Buy Now** and multi-item checkout, and order tracking.
+
+## Skills, Languages & Tech Stack
+
+| Layer | Languages / Technologies |
+| --- | --- |
+| **Backend & Logic** | Python 3.9 / 3.11, Django 4.2+ (MVT Architecture, Django ORM) |
+| **Frontend & UI** | HTML5, CSS3, Bootstrap 5.3, Font Awesome 6, JavaScript (ES6+), Django Templates |
+| **Database** | SQLite3 (with Django Migrations & `seed_data` management command) |
+| **Production & Hosting** | Gunicorn, WhiteNoise, Render (`render.yaml`, `build.sh`, `Procfile`) |
+| **Security & Testing** | Django Auth (PBKDF2), CSRF/XSS/SQLi protection, Django `TestCase` (`4/4` passing) |
 
 ## Key Features
 
 - **Product Catalog & Search:** Categorized browsing (`Mobile`, `Laptop`, `Shoes`, `Top Wear`, `Bottom Wear`) and keyword search across title, brand, and description.
-- **User Authentication:** Registration, login, logout, and password change backed by Django's authentication system and PBKDF2 password hashing.
+- **User Authentication:** Registration, login, logout, and password change backed by Django's authentication system.
 - **Address Book:** Add, view, and delete multiple shipping addresses per customer.
 - **Shopping Cart & Checkout:** Add to cart, increment/decrement quantities, remove items, calculate subtotal + flat shipping (Rs. 70), and place orders.
 - **Order History:** View placed orders with timestamps, quantities, total cost, and fulfillment status (`Accepted`, `Packed`, `On The Way`, `Delivered`, `Cancel`).
 - **Admin Dashboard:** Full Django Admin management for products, customers, carts, and orders.
-- **Production-Ready Configuration:** Environment-driven `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `WhiteNoise` static file serving, `Gunicorn` WSGI entrypoint, `Procfile`, and `render.yaml`.
-
-## Tech Stack
-
-| Layer | Technology |
-| --- | --- |
-| Backend Framework | Django 4.2+ (Python 3.11) |
-| Frontend | HTML5, CSS3, Bootstrap 5.3, Font Awesome 6, JavaScript |
-| Database | SQLite (Development / Lightweight Production) |
-| Static Files & Server | WhiteNoise, Gunicorn |
-| Testing | Django `TestCase` & `Client` |
 
 ## Project Structure
 
@@ -41,7 +48,7 @@ ShoppingHub_Project/
 ├── app/
 │   ├── management/commands/seed_data.py   # Demo product seeder
 │   ├── migrations/                        # Django database migrations
-│   ├── static/app/                        # CSS and JS assets
+│   ├── static/app/                        # CSS, JS, and product SVG assets
 │   ├── templates/app/                     # Bootstrap 5 HTML templates
 │   ├── admin.py                           # Admin registrations
 │   ├── forms.py                           # Auth & profile forms
@@ -50,7 +57,8 @@ ShoppingHub_Project/
 │   ├── urls.py                            # App URL routing
 │   └── views.py                           # MVT views & business logic
 ├── docs/
-│   ├── ARCHITECTURE.md                    # System architecture, ER & DFD diagrams
+│   ├── PROJECT_REPORT.md                  # Full MCA project paper & feasibility/SRS
+│   ├── ARCHITECTURE.md                    # System architecture, ER & sequence diagrams
 │   └── SECURITY_AND_TESTING.md            # Security measures & testing report
 ├── shoppinghub/
 │   ├── settings.py                        # Environment-aware Django settings
@@ -59,7 +67,7 @@ ShoppingHub_Project/
 ├── .env.example                           # Sample environment variables
 ├── .gitignore
 ├── Procfile                               # Gunicorn process file
-├── build.sh                               # Build script for cloud deployment
+├── build.sh                               # Build script for Render deployment
 ├── manage.py
 ├── render.yaml                            # Render Blueprint deployment config
 └── requirements.txt
@@ -67,48 +75,26 @@ ShoppingHub_Project/
 
 ## Local Setup & Running Live
 
-1. **Clone the repository:**
-   ```bash
-   git clone <your-repo-url>
-   cd ShoppingHub_Project
-   ```
+```bash
+git clone <your-repo-url>
+cd ShoppingHub-Uttaranchal-University
+python3 -m venv venv
+source venv/bin/activate   # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_data
+python manage.py test
+python manage.py runserver 8001
+```
 
-2. **Create and activate a virtual environment:**
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate   # Windows: venv\Scripts\activate
-   ```
+## Public Cloud Deployment (Render)
 
-3. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Apply migrations and seed sample products:**
-   ```bash
-   python manage.py migrate
-   python manage.py seed_data
-   ```
-
-5. **Run automated tests:**
-   ```bash
-   python manage.py test
-   ```
-
-6. **Start the development server:**
-   ```bash
-   python manage.py runserver
-   ```
-   Open `http://127.0.0.1:8000/` in your browser.
-
-## Cloud Deployment (Render)
-
-The repository includes `render.yaml`, `build.sh`, and `Procfile` for one-click deployment on Render:
-1. Push this repository to GitHub (`master` branch).
-2. In Render, select **New + → Blueprint** and connect your GitHub repository.
-3. Render automatically installs dependencies, runs `collectstatic`, applies migrations, seeds demo products, and starts `gunicorn shoppinghub.wsgi:application`.
+1. Push the `master` branch to GitHub.
+2. In your Render dashboard, click **New + → Blueprint**, and select **`isignbitwisegreedyco-sys/ShoppingHub-Uttaranchal-University`**.
+3. Render automatically runs `./build.sh` (`pip install`, `collectstatic`, `migrate`, `seed_data`) and starts `gunicorn shoppinghub.wsgi:application`.
 
 ## Documentation
 
+- [Complete MCA Project Report & Paper Details](docs/PROJECT_REPORT.md)
 - [System Architecture & Database Design](docs/ARCHITECTURE.md)
 - [Security Measures & Testing](docs/SECURITY_AND_TESTING.md)
