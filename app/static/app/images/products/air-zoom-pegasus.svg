@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfeff"/>
+      <stop offset="100%" stop-color="#cffafe"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="260" rx="18" fill="url(#bg)"/>
+  <circle cx="305" cy="48" r="56" fill="#0284c7" opacity="0.12"/>
+  <circle cx="52" cy="220" r="44" fill="#0284c7" opacity="0.10"/>
+  
+  <path d="M88 156 C92 126, 128 112, 152 124 L196 102 C214 96, 224 114, 240 128 C258 134, 276 140, 274 162 L88 162 Z" fill="#0ea5e9" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M84 162 L276 162 L272 178 C220 182, 130 182, 86 176 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+  <path d="M135 138 L185 152" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+
+  <rect x="20" y="18" rx="10" ry="10" width="96" height="24" fill="#0284c7" opacity="0.16"/>
+  <text x="68" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0284c7" text-anchor="middle">NIKE</text>
+  <text x="180" y="232" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e293b" text-anchor="middle">Air Zoom Pegasus 40</text>
+</svg>
